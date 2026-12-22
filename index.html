@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamba Market — Todo o comércio de Angola na palma da tua mão</title>
+    <meta name="description" content="Plataforma integrada de comércio eletrónico e logística de entregas para Angola. Descarrega as aplicações Kamba Market Consumidor, Comerciante e Transportadora para Android e Windows.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',
+                            navyLight: '#1E293B',
+                            orange: '#F97316',
+                            orangeHover: '#EA580C',
+                            emerald: '#10B981',
+                            emeraldDark: '#059669',
+                            surface: '#F8FAFC',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+                        'card': '0 4px 24px -4px rgba(15, 23, 42, 0.06)',
+                        'glow': '0 0 40px -10px rgba(249, 115, 22, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animações e transições suaves personalizadas */
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-active {
+            background-color: #0F172A;
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.25);
+        }
+        .guide-tab-active {
+            background-color: #F97316;
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px -2px rgba(249, 115, 22, 0.3);
+        }
+        /* Gradiente sutil de fundo para o Hero */
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: 
+                radial-gradient(at 85% 15%, rgba(249, 115, 22, 0.18) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+        }
+        /* Acordeão FAQ */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+        /* Toast Notification */
+        #toast {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+        }
+    </style>
+</head>
+<body class="bg-brand-surface text-slate-800 antialiased selection:bg-brand-orange/20 selection:text-brand-navy">
+
+    <!-- ============================================================ -->
+    <!-- 1. CABEÇALHO FIXO (NAVBAR)                                   -->
+    <!-- ============================================================ -->
+    <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo Kamba Market -->
+                <!-- PARA SUBSTITUIR O LOGOTIPO: basta colocar o ficheiro "logo-kamba.png" na mesma pasta que este index.html -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative w-11 h-11 rounded-xl overflow-hidden shadow-md ring-1 ring-slate-200/70 bg-brand-navy flex items-center justify-center shrink-0">
+                        <img src="logo1.png" alt="Kamba Market" class="w-full h-full object-contain"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <!-- Fallback SVG elegante com a marca KM -->
+                        <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-brand-navy to-slate-800 text-white font-extrabold text-lg tracking-tighter">
+                            <span class="text-white">K</span><span class="text-brand-orange">M</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-xl font-extrabold tracking-tight text-brand-navy group-hover:text-brand-orange transition-colors">
+                            Kamba <span class="text-brand-orange">Market</span>
+                        </span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            Comércio &amp; Logística
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#sobre" class="text-sm font-semibold text-slate-600 hover:text-brand-navy transition-colors">Sobre</a>
+                    <a href="#aplicacoes" class="text-sm font-semibold text-slate-600 hover:text-brand-navy transition-colors">Aplicações</a>
+                    <a href="#como-instalar" class="text-sm font-semibold text-slate-600 hover:text-brand-navy transition-colors">Como Instalar</a>
+                    <a href="#faq" class="text-sm font-semibold text-slate-600 hover:text-brand-navy transition-colors">Suporte</a>
+                </nav>
+
+                <!-- Botão CTA Desktop + Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#aplicacoes" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        Descarregar Agora
+                    </a>
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#sobre" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Sobre</a>
+            <a href="#aplicacoes" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Aplicações</a>
+            <a href="#como-instalar" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Como Instalar</a>
+            <a href="#faq" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Suporte</a>
+            <a href="#aplicacoes" class="block text-center mt-3 px-4 py-3 rounded-xl bg-brand-orange text-white font-bold shadow">Descarregar Agora</a>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- 2. SECÇÃO HERO                                               -->
+    <!-- ============================================================ -->
+    <section class="hero-pattern relative overflow-hidden text-white pt-16 pb-20 lg:pt-24 lg:pb-28">
+        <!-- Detalhes decorativos subtis -->
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxIiBjeT0iMSIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvc3ZnPg==')] opacity-60 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Coluna Esquerda: Texto e CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left fade-in-up">
+                    <!-- Badge -->
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+                        Todo o comércio de Angola <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-amber-300">na palma da tua mão</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-10">
+                        O <strong>Kamba Market</strong> liga consumidores, comerciantes e transportadoras numa única plataforma rápida, segura e moderna — disponível para <strong>Android</strong> e <strong>Windows</strong>.
+                    </p>
+
+                    <!-- Dois Botões Principais Lado a Lado -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="irParaDownloads('windows')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-white hover:bg-slate-100 text-brand-navy font-bold text-base shadow-xl transition-all active:scale-95">
+                            <!-- Ícone Windows -->
+                            <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                            </svg>
+                            Baixar para Windows
+                        </button>
+
+                        <button onclick="irParaDownloads('android')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-base shadow-glow transition-all active:scale-95">
+                            <!-- Ícone Android -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/>
+                            </svg>
+                            Baixar para Android
+                        </button>
+                    </div>
+
+                    <!-- Garantias rápidas -->
+                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs font-medium text-slate-400">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            100% Gratuito
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Pacotes Oficiais Assinados
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Windows 10/11 &amp; Android 8.0+
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Resumo Visual das 3 Apps + Logotipo Destacado -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <!-- Logotipo no Hero -->
+                        <div class="flex items-center gap-4 mb-6 pb-6 border-b border-white/10">
+                            <div class="w-16 h-16 rounded-2xl bg-brand-navy border border-white/15 flex items-center justify-center overflow-hidden shadow-lg shrink-0">
+                                <img src="logo-kamba.png" alt="Logotipo Kamba Market" class="w-full h-full object-contain"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-brand-orange to-amber-500 text-white font-extrabold text-2xl tracking-tight">
+                                    KM
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-widest text-amber-300">Plataforma Unificada</p>
+                                <h2 class="text-2xl font-extrabold text-white">Kamba Market</h2>
+                                <p class="text-sm text-slate-300">3 aplicações ligadas em tempo real</p>
+                            </div>
+                        </div>
+
+                        <!-- Mini cartões das 3 apps -->
+                        <div class="space-y-3">
+                            <a href="#card-consumidor" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
+                                <div class="w-12 h-12 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-white truncate">Consumidor</h3>
+                                    <p class="text-xs text-slate-300 truncate">Compras, pagamentos e rastreio ao vivo</p>
+                                </div>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200">v1.0</span>
+                            </a>
+
+                            <a href="#card-comerciante" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
+                                <div class="w-12 h-12 rounded-xl bg-brand-emerald/20 text-brand-emerald flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-white truncate">Comerciante</h3>
+                                    <p class="text-xs text-slate-300 truncate">Gestão de loja, stock e vendas</p>
+                                </div>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200">v1.0</span>
+                            </a>
+
+                            <a href="#card-transportadora" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
+                                <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-white truncate">Transportadora</h3>
+                                    <p class="text-xs text-slate-300 truncate">Pedidos de entrega, rotas e entregas</p>
+                                </div>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200">v1.0</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. SECÇÃO "O QUE É O KAMBA MARKET?"                          -->
+    <!-- ============================================================ -->
+    <section id="sobre" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-orange-50 text-brand-orange text-xs font-bold uppercase tracking-wider mb-3">
+                    Sobre o Ecossistema
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-4">
+                    O que é o Kamba Market?
+                </h2>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    O <strong>Kamba Market</strong> é uma plataforma angolana integrada de comércio eletrónico e logística. Unimos quem quer comprar, quem vende e quem entrega num fluxo digital único, simples e transparente.
+                </p>
+            </div>
+
+            <!-- 4 Cartões de Diferenciais -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-7 rounded-3xl bg-brand-surface border border-slate-200/70 hover:border-brand-orange/40 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-brand-orange flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Compras Rápidas</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Encontra produtos de lojas locais perto de ti, compara preços e faz a encomenda em poucos cliques.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-brand-surface border border-slate-200/70 hover:border-brand-emerald/40 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brand-emeraldDark flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Gestão de Lojas</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Controla catálogo, stock, preços, pedidos e histórico de vendas diretamente no computador ou telemóvel.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-brand-surface border border-slate-200/70 hover:border-sky-400/50 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Entregas Rastreáveis</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Estafetas e transportadoras recebem solicitações em tempo real com rotas organizadas e confirmação de entrega.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-brand-surface border border-slate-200/70 hover:border-indigo-400/50 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Multiplataforma</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Usa no telemóvel <strong>Android</strong> onde quer que estejas ou no computador <strong>Windows</strong> para máxima produtividade.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. SECÇÃO DE DOWNLOADS (CORAÇÃO DO SITE)                     -->
+    <!-- ============================================================ -->
+    <section id="aplicacoes" class="py-20 lg:py-24 bg-brand-surface border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-brand-navy text-white text-xs font-bold uppercase tracking-wider mb-3">
+                    Centro de Downloads
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-4">
+                    Escolhe a tua aplicação e plataforma
+                </h2>
+                <p class="text-lg text-slate-600">
+                    Descarrega o módulo certo para o teu perfil em formato <strong>Android (.APK)</strong> ou <strong>Windows (.MSIX)</strong>.
+                </p>
+            </div>
+
+            <!-- Seletor Interativo em Abas (Filtro de Plataforma) -->
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm flex-wrap justify-center gap-1">
+                    <button type="button" data-filter="all" onclick="filtrarPlataforma('all')"
+                            class="platform-tab tab-active px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer">
+                        Todas as Plataformas
+                    </button>
+                    <button type="button" data-filter="windows" onclick="filtrarPlataforma('windows')"
+                            class="platform-tab px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-brand-navy transition-all flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                        Windows (.MSIX)
+                    </button>
+                    <button type="button" data-filter="android" onclick="filtrarPlataforma('android')"
+                            class="platform-tab px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-brand-navy transition-all flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+                        Android (.APK)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grelha dos 3 Módulos -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <!-- MÓDULO 1: CONSUMIDOR -->
+                <article id="card-consumidor" class="flex flex-col bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-orange to-amber-500 text-white flex items-center justify-center shadow-md">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-orange-50 text-brand-orange text-xs font-bold border border-orange-100">
+                            v1.0.0
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-extrabold text-brand-navy mb-2">Kamba Consumidor</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Para clientes pesquisarem produtos, compararem lojas, realizarem encomendas e acompanharem as entregas em tempo real.
+                    </p>
+
+                    <!-- Requisitos -->
+                    <div class="bg-slate-50 rounded-2xl p-4 mb-6 space-y-2 text-xs text-slate-600 border border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-slate-700">Android:</span>
+                            <span>Android 8.0 ou superior</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-slate-700">Windows:</span>
+                            <span>Windows 10 (1809+) 64-bit</span>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Download -->
+                    <div class="mt-auto space-y-3">
+                        <a href="https://github.com/DavidMonster-dev/kamba-market-downloads/releases/download/v1.0.0/Kamba.Market.Consumidor.apk" data-download="true" data-app="Kamba Consumidor" data-platform="Android (.APK)"
+                           class="btn-android w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+                            Baixar para Android (.APK)
+                        </a>
+                        <a href="https://github.com/DavidMonster-dev/kamba-market-downloads/releases/download/v1.0.0/Market.Consumidor_1.0.0.0_Test.zip" data-download="true" data-app="Kamba Consumidor" data-platform="Windows (.MSIX)"
+                           class="btn-windows w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                            <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                            Baixar para Windows (.MSIX)
+                        </a>
+                    </div>
+                </article>
+
+                <!-- MÓDULO 2: COMERCIANTE -->
+                <article id="card-comerciante" class="flex flex-col bg-white rounded-3xl p-8 border-2 border-brand-emerald/30 shadow-soft hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-emerald to-teal-600 text-white flex items-center justify-center shadow-md">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-brand-emeraldDark text-xs font-bold border border-emerald-100">
+                            v1.0.0
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-extrabold text-brand-navy mb-2">Kamba Comerciante</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Para lojas e vendedores gerirem catálogos de produtos, controlo de stock, novos pedidos e acompanhamento de vendas.
+                    </p>
+
+                    <!-- Requisitos -->
+                    <div class="bg-slate-50 rounded-2xl p-4 mb-6 space-y-2 text-xs text-slate-600 border border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-slate-700">Android:</span>
+                            <span>Android 8.0 ou superior</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-slate-700">Windows:</span>
+                            <span>Windows 10 (1809+) 64-bit</span>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Download -->
+                    <div class="mt-auto space-y-3">
+                        <a href="https://github.com/DavidMonster-dev/kamba-market-downloads/releases/download/v1.0.0/Kamba.Market.Comerciante.apk" data-download="true" data-app="Kamba Comerciante" data-platform="Android (.APK)"
+                           class="btn-android w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-brand-emerald hover:bg-brand-emeraldDark text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+                            Baixar para Android (.APK)
+                        </a>
+                        <a href="https://github.com/DavidMonster-dev/kamba-market-downloads/releases/download/v1.0.0/Market.Comerciante_1.0.0.0_Test.zip" data-download="true" data-app="Kamba Comerciante" data-platform="Windows (.MSIX)"
+                           class="btn-windows w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                            <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                            Baixar para Windows (.MSIX)
+                        </a>
+                    </div>
+                </article>
+
+                <!-- MÓDULO 3: TRANSPORTADORA -->
+                <article id="card-transportadora" class="flex flex-col bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center shadow-md">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold border border-sky-100">
+                            v1.0.0
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-extrabold text-brand-navy mb-2">Kamba Transportadora</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Para estafetas e empresas de logística receberem pedidos de entrega, gerirem rotas e confirmarem cada entrega ao cliente.
+                    </p>
+
+                    <!-- Requisitos -->
+                    <div class="bg-slate-50 rounded-2xl p-4 mb-6 space-y-2 text-xs text-slate-600 border border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-slate-700">Android:</span>
+                            <span>Android 8.0 ou superior</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-slate-700">Windows:</span>
+                            <span>Windows 10 (1809+) 64-bit</span>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Download -->
+                    <div class="mt-auto space-y-3">
+                        <a href="https://github.com/DavidMonster-dev/kamba-market-downloads/releases/download/v1.0.0/Kamba.Entregas.apk" data-download="true" data-app="Kamba Transportadora" data-platform="Android (.APK)"
+                           class="btn-android w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+                            Baixar para Android (.APK)
+                        </a>
+                        <a href="https://github.com/DavidMonster-dev/kamba-market-downloads/releases/download/v1.0.0/Market.Transportadora_1.0.0.0_Test.zip" data-download="true" data-app="Kamba Transportadora" data-platform="Windows (.MSIX)"
+                           class="btn-windows w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                            <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                            Baixar para Windows (.MSIX)
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 5. SECÇÃO "GUIA RÁPIDO DE INSTALAÇÃO" (ABAS ANDROID/WINDOWS) -->
+    <!-- ============================================================ -->
+    <section id="como-instalar" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-orange-50 text-brand-orange text-xs font-bold uppercase tracking-wider mb-3">
+                    Passo a Passo
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-4">
+                    Guia Rápido de Instalação
+                </h2>
+                <p class="text-slate-600">
+                    Como as aplicações são distribuídas diretamente fora das lojas tradicionais, segue estes passos simples na primeira instalação.
+                </p>
+            </div>
+
+            <!-- Abas do Guia -->
+            <div class="flex justify-center mb-10">
+                <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200 gap-1">
+                    <button type="button" id="guide-btn-android" onclick="trocarGuia('android')"
+                            class="guide-tab-active px-6 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer">
+                        Android (.APK)
+                    </button>
+                    <button type="button" id="guide-btn-windows" onclick="trocarGuia('windows')"
+                            class="px-6 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-brand-navy transition-all cursor-pointer">
+                        Windows (.MSIX)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conteúdo Aba Android -->
+            <div id="guide-android" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-3xl bg-brand-surface border border-slate-200/80">
+                    <div class="w-10 h-10 rounded-full bg-brand-orange text-white font-extrabold flex items-center justify-center mb-4">1</div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Descarregar o APK</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Na secção acima, escolhe a tua aplicação (Consumidor, Comerciante ou Transportadora) e clica em <strong>Baixar para Android (.APK)</strong>.
+                    </p>
+                </div>
+                <div class="p-6 rounded-3xl bg-brand-surface border border-slate-200/80">
+                    <div class="w-10 h-10 rounded-full bg-brand-orange text-white font-extrabold flex items-center justify-center mb-4">2</div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Permitir apps desconhecidas</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Ao abrir o ficheiro, se o Android pedir permissão, toca em <strong>Definições</strong> e ativa <strong>Permitir desta fonte</strong> (apenas necessário uma vez).
+                    </p>
+                </div>
+                <div class="p-6 rounded-3xl bg-brand-surface border border-slate-200/80">
+                    <div class="w-10 h-10 rounded-full bg-brand-orange text-white font-extrabold flex items-center justify-center mb-4">3</div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Instalar e abrir</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Clica em <strong>Instalar</strong>, aguarda alguns segundos e abre o <strong>Kamba Market</strong> diretamente no ecrã inicial do teu telemóvel.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Conteúdo Aba Windows -->
+            <div id="guide-windows" class="hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-3xl bg-brand-surface border border-slate-200/80">
+                        <div class="w-10 h-10 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center mb-4">1</div>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2">Descarregar o Certificado</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Faz download do certificado digital <strong>KambaMarket</strong> e abre o ficheiro. Clica em <strong>Instalar certificado...</strong>
+                        </p>
+                        <a href="#link-certificado-windows" data-download="true" data-app="Certificado Digital KambaMarket" data-platform="Windows (.CER)"
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-navy hover:bg-slate-800 text-white text-xs font-bold transition-all">
+                            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            Baixar Certificado (.CER)
+                        </a>
+                    </div>
+                    <div class="p-6 rounded-3xl bg-brand-surface border border-slate-200/80">
+                        <div class="w-10 h-10 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center mb-4">2</div>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2">Instalar em Pessoas Fidedignas</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            No assistente, escolhe <strong>Computador Local</strong> → <strong>Colocar todos os certificados no arquivo seguinte</strong> → seleciona <strong>Pessoas Fidedignas</strong> e clica em <strong>Concluir</strong>.
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-3xl bg-brand-surface border border-slate-200/80">
+                        <div class="w-10 h-10 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center mb-4">3</div>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2">Executar o ficheiro .MSIX</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Faz duplo clique no instalador <strong>.MSIX</strong> descarregado e clica em <strong>Instalar</strong>. Como os 3 módulos partilham o mesmo certificado, só precisas de o instalar uma vez por PC.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. SECÇÃO DE PERGUNTAS FREQUENTES (FAQ)                      -->
+    <!-- ============================================================ -->
+    <section id="faq" class="py-20 lg:py-24 bg-brand-surface border-t border-slate-200/70">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    Dúvidas Comuns
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
+                    Perguntas Frequentes
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-navy hover:bg-slate-50/70 transition-colors cursor-pointer">
+                        <span>As aplicações do Kamba Market são gratuitas?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content px-6 text-sm text-slate-600 leading-relaxed">
+                        <p class="pb-5">Sim! O download e a instalação dos módulos <strong>Consumidor</strong>, <strong>Comerciante</strong> e <strong>Transportadora</strong> são totalmente gratuitos para Android e Windows.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-navy hover:bg-slate-50/70 transition-colors cursor-pointer">
+                        <span>Preciso de internet para usar?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content px-6 text-sm text-slate-600 leading-relaxed">
+                        <p class="pb-5">Sim, é necessária uma ligação à internet para sincronizar produtos, preços, encomendas, stock e o estado das entregas em tempo real entre todos os utilizadores da plataforma.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-navy hover:bg-slate-50/70 transition-colors cursor-pointer">
+                        <span>É seguro instalar fora da Play Store?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content px-6 text-sm text-slate-600 leading-relaxed">
+                        <p class="pb-5">Sim, desde que descarregues os ficheiros diretamente desta página oficial. Todos os pacotes <strong>.APK</strong> e <strong>.MSIX</strong> são assinados digitalmente com o certificado oficial <strong>KambaMarket</strong>, garantindo que o software não foi alterado.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-navy hover:bg-slate-50/70 transition-colors cursor-pointer">
+                        <span>Qual versão do Windows é compatível?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content px-6 text-sm text-slate-600 leading-relaxed">
+                        <p class="pb-5">Os pacotes <strong>.MSIX</strong> requerem <strong>Windows 10 versão 1809 (compilação 17763) ou superior</strong> de 64 bits, ou qualquer versão do <strong>Windows 11</strong>. Podes verificar a versão do teu PC premindo <code>Win + R</code> e escrevendo <code>winver</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 7. RODAPÉ ELEGANTE                                           -->
+    <!-- ============================================================ -->
+    <footer class="bg-brand-navy text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Marca / Logotipo -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+                            <img src="logo-kamba.png" alt="Kamba Market" class="w-full h-full object-contain"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-brand-orange to-amber-500 text-white font-extrabold text-lg">
+                                KM
+                            </div>
+                        </div>
+                        <span class="text-xl font-extrabold text-white tracking-tight">
+                            Kamba <span class="text-brand-orange">Market</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Plataforma integrada de comércio eletrónico e logística de entregas desenvolvida para impulsionar o negócio local em Angola.
+                    </p>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div class="md:col-span-3">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#sobre" class="hover:text-white transition-colors">O que é o Kamba Market</a></li>
+                        <li><a href="#aplicacoes" class="hover:text-white transition-colors">Centro de Downloads</a></li>
+                        <li><a href="#como-instalar" class="hover:text-white transition-colors">Guia de Instalação</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">Perguntas Frequentes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Suporte em Angola -->
+                <div class="md:col-span-4">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contacto &amp; Suporte</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Luanda, Angola
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            suporte@kambamarket.ao
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Kamba Market. Todos os direitos reservados.</p>
+                <p>Versão atual do ecossistema: <span class="text-slate-300 font-semibold">v1.0.0</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- TOAST DE CONFIRMAÇÃO DE DOWNLOAD                             -->
+    <!-- ============================================================ -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 max-w-sm w-[calc(100%-3rem)] bg-brand-navy text-white rounded-2xl p-4 shadow-2xl border border-white/10 transform translate-y-24 opacity-0 pointer-events-none flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </div>
+        <div class="flex-1 text-sm">
+            <p id="toast-title" class="font-bold text-white">Download preparado</p>
+            <p id="toast-desc" class="text-xs text-slate-300 mt-0.5 leading-relaxed">Este botão será ligado ao ficheiro oficial no GitHub Releases.</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT INTERATIVO                                        -->
+    <!-- ============================================================ -->
+    <script>
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Filtrar plataforma na secção de downloads
+        function filtrarPlataforma(plataforma) {
+            const tabs = document.querySelectorAll('.platform-tab');
+            tabs.forEach(tab => {
+                if (tab.dataset.filter === plataforma) {
+                    tab.classList.add('tab-active');
+                    tab.classList.remove('text-slate-600');
+                } else {
+                    tab.classList.remove('tab-active');
+                    tab.classList.add('text-slate-600');
+                }
+            });
+
+            const btnsAndroid = document.querySelectorAll('.btn-android');
+            const btnsWindows = document.querySelectorAll('.btn-windows');
+
+            if (plataforma === 'all') {
+                btnsAndroid.forEach(b => b.classList.remove('hidden'));
+                btnsWindows.forEach(b => b.classList.remove('hidden'));
+            } else if (plataforma === 'android') {
+                btnsAndroid.forEach(b => b.classList.remove('hidden'));
+                btnsWindows.forEach(b => b.classList.add('hidden'));
+            } else if (plataforma === 'windows') {
+                btnsAndroid.forEach(b => b.classList.add('hidden'));
+                btnsWindows.forEach(b => b.classList.remove('hidden'));
+            }
+        }
+
+        // Navegar do Hero diretamente para a secção de downloads com a plataforma selecionada
+        function irParaDownloads(plataforma) {
+            filtrarPlataforma(plataforma);
+            document.getElementById('aplicacoes').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Alternar abas do Guia Rápido de Instalação
+        function trocarGuia(plataforma) {
+            const btnAndroid = document.getElementById('guide-btn-android');
+            const btnWindows = document.getElementById('guide-btn-windows');
+            const divAndroid = document.getElementById('guide-android');
+            const divWindows = document.getElementById('guide-windows');
+
+            if (plataforma === 'android') {
+                btnAndroid.classList.add('guide-tab-active');
+                btnAndroid.classList.remove('text-slate-600');
+                btnWindows.classList.remove('guide-tab-active');
+                btnWindows.classList.add('text-slate-600');
+                divAndroid.classList.remove('hidden');
+                divWindows.classList.add('hidden');
+            } else {
+                btnWindows.classList.add('guide-tab-active');
+                btnWindows.classList.remove('text-slate-600');
+                btnAndroid.classList.remove('guide-tab-active');
+                btnAndroid.classList.add('text-slate-600');
+                divWindows.classList.remove('hidden');
+                divAndroid.classList.add('hidden');
+            }
+        }
+
+        // Acordeão FAQ
+        function toggleFaq(button) {
+            const item = button.closest('.faq-item');
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+            if (!wasOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // Toast de aviso ao clicar nos botões de download (placeholder do GitHub Releases)
+        let toastTimer;
+        function mostrarToast(titulo, descricao) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = titulo;
+            document.getElementById('toast-desc').textContent = descricao;
+
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }, 4000);
+        }
+
+        document.querySelectorAll('[data-download="true"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#link-')) {
+                    e.preventDefault();
+                    const app = link.dataset.app;
+                    const plat = link.dataset.platform;
+                    mostrarToast(
+                        `${app} — ${plat}`,
+                        'Link de demonstração. Substitui pelo URL real do ficheiro no GitHub Releases.'
+                    );
+                }
+            });
+        });
+    </script>
+</body>
+</html>
